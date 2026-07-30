@@ -234,6 +234,7 @@ function ApplyModal({ locker, onClose, onSuccess }: ApplyModalProps) {
     email: '',
     grade: '',
     major: '',
+    lockerPassword: '',
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitProgress, setSubmitProgress] = useState(0);
@@ -290,6 +291,7 @@ function ApplyModal({ locker, onClose, onSuccess }: ApplyModalProps) {
         email: form.email,
         grade: form.grade,
         major: form.major,
+        lockerPassword: form.lockerPassword,
       });
       const selectedNum = availableLockers.find((l) => l.id === selectedLockerId)?.number ?? selectedLockerId;
       toast.success(`${selectedNum}번 사물함 신청이 완료되었습니다.`);
@@ -374,6 +376,12 @@ function ApplyModal({ locker, onClose, onSuccess }: ApplyModalProps) {
               <AlertTriangle className="w-3 h-3 flex-shrink-0" />
               실제 이메일을 입력해주세요. 비밀번호 및 신청 상태 안내가 해당 이메일로 전달됩니다.
             </p>
+          </Field>
+
+          <Field label="사물함 비밀번호">
+            <input name="lockerPassword" type="text" value={form.lockerPassword} onChange={handleChange}
+              required disabled={isSubmitting} placeholder="숫자 3자리" maxLength={3}
+              inputMode="numeric" pattern="\d{3}" className={inputClass} />
           </Field>
 
           <div className="grid grid-cols-2 gap-3">
