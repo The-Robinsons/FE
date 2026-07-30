@@ -1130,6 +1130,9 @@ export default function AdminLockerPage() {
                       <p className="text-white/60">
                         {app.lockerNumber}번 사물함 · {getPhoneLast4(app.phone)}
                       </p>
+                      <p className="text-white/60">
+                        신청 비밀번호: <span className="font-bold text-white">{app.lockerPassword}</span>
+                      </p>
                     </div>
                     <div className="flex gap-2">
                       <Button
