@@ -34,6 +34,7 @@ export interface ApplicationCreateRequest {
   email: string;
   grade: Grade;
   major: Major;
+  lockerPassword: string;
 }
 
 export interface ApplicationResponse {
@@ -48,6 +49,7 @@ export interface ApplicationResponse {
   createdAt: string;
   decidedAt?: string;
   decisionReason?: string;
+  lockerPassword: string;
 }
 
 export interface RentalResponse {
