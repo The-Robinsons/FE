@@ -748,7 +748,7 @@ export default function LockerPage() {
       </section>
 
       {/* ── 신청 안내 섹션 ───────────────────────────────────── */}
-      <LockerGuideSection />
+      <LockerGuideSection config={config} />
 
       {/* ── 모달 / 시트 ─────────────────────────────────────── */}
       {selectedLocker?.status === 'EMPTY' && isApplicationOpen && (
