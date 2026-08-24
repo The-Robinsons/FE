@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { MapPin, ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
+import type { SystemConfigResponse } from "@/lib/types/locker";
 
 // ── 타입 ─────────────────────────────────────────────────────
 
@@ -19,11 +20,10 @@ interface GuideStep {
 
 // ── 데이터 ───────────────────────────────────────────────────
 
-const SUMMARY_STEPS = [
+const BASE_SUMMARY_STEPS = [
   { num: 1, text: "메인페이지 접속" },
   { num: 2, text: "'사물함 대여 서비스' 클릭" },
   { num: 3, text: "초록색(신청 가능) 사물함 번호 선택" },
-  { num: 4, text: "신청 완료 후 3일 이내 3,000원 입금" },
 ];
 
 const NOTICES = [
@@ -210,7 +210,26 @@ function GuideStepImage({
 
 // ── 메인 컴포넌트 ─────────────────────────────────────────────
 
-export function LockerGuideSection() {
+export function LockerGuideSection({
+  config,
+}: {
+  config?: SystemConfigResponse | null;
+}) {
+  const hasDepositInfo =
+    config?.depositAccount != null &&
+    config?.depositAmount != null &&
+    config?.depositDueDays != null;
+
+  const summarySteps = [
+    ...BASE_SUMMARY_STEPS,
+    {
+      num: 4,
+      text: hasDepositInfo
+        ? `신청 완료 후 ${config!.depositDueDays}일 이내 ${config!.depositAmount!.toLocaleString()}원 입금`
+        : "신청 완료 후 안내된 기한 내 보증금 입금",
+    },
+  ];
+
   return (
     <section aria-labelledby="guide-heading" className="py-10 sm:py-14">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
@@ -226,7 +245,7 @@ export function LockerGuideSection() {
 
             {/* 요약 단계 */}
             <ol className="space-y-2.5">
-              {SUMMARY_STEPS.map(({ num, text }) => (
+              {summarySteps.map(({ num, text }) => (
                 <li key={num} className="flex items-start gap-3">
                   <span className="flex-shrink-0 flex h-6 w-6 items-center justify-center rounded-full bg-gold-500/20 border border-gold-400/40 text-xs font-bold text-gold-300">
                     {num}
@@ -243,14 +262,16 @@ export function LockerGuideSection() {
               <p className="text-sm font-bold text-amber-200">주의사항</p>
 
               {/* 계좌 강조 박스 */}
-              <div className="rounded-xl border border-gold-400/30 bg-gold-400/10 px-4 py-3">
-                <p className="text-sm">
-                  <span className="text-white/60">입금 계좌: </span>
-                  <span className="font-bold text-gold-200 tracking-wide">
-                    토스뱅크 1002-3772-9741 김택동
-                  </span>
-                </p>
-              </div>
+              {hasDepositInfo && (
+                <div className="rounded-xl border border-gold-400/30 bg-gold-400/10 px-4 py-3">
+                  <p className="text-sm">
+                    <span className="text-white/60">입금 계좌: </span>
+                    <span className="font-bold text-gold-200 tracking-wide">
+                      {config!.depositAccount}
+                    </span>
+                  </p>
+                </div>
+              )}
 
               {/* 주의사항 목록 */}
               <ul className="space-y-1.5">
