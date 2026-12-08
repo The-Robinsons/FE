@@ -6,6 +6,8 @@ import type {
   ApplicationResponse,
   RentalResponse,
   RentalHistoryResponse,
+  RentalPhoneListResponse,
+  PhoneListScope,
   RentalStatus,
   ReturnReason,
   SystemConfigResponse,
@@ -111,6 +113,17 @@ export async function fetchActiveRentals(): Promise<RentalResponse[]> {
 
 export async function fetchExpiringRentals(): Promise<RentalResponse[]> {
   const res = await axiosInstance.get<RentalResponse[]>('/api/admin/locker/rentals/expiring');
+  return res.data;
+}
+
+export async function fetchRentalPhoneList(
+  scope: PhoneListScope = 'ACTIVE',
+  days = 7
+): Promise<RentalPhoneListResponse> {
+  const res = await axiosInstance.get<RentalPhoneListResponse>(
+    '/api/admin/locker/rentals/phones',
+    { params: { scope, days } }
+  );
   return res.data;
 }
 
