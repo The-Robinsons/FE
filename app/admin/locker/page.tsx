@@ -5,6 +5,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { toast } from 'sonner';
 import { LockerGrid } from '@/components/locker/LockerGrid';
 import { LockerLegend } from '@/components/locker/LockerLegend';
+import { RentalPhoneList } from '@/components/locker/RentalPhoneList';
 import { ConfirmModal } from '@/components/ui/confirm-modal';
 import { Button } from '@/components/ui/button';
 import {
@@ -341,7 +342,7 @@ function ReturnModal({ rental, onClose, onSuccess }: ReturnModalProps) {
 
 // ── 대여 관리 탭 ─────────────────────────────────────────
 
-type RentalSubTab = 'active' | 'expiring';
+type RentalSubTab = 'active' | 'expiring' | 'phones';
 
 interface RentalsTabProps {
   activeRentals: RentalResponse[];
@@ -352,7 +353,7 @@ interface RentalsTabProps {
 
 function RentalsTab({ activeRentals, expiringRentals, onReturn, onViewHistory }: RentalsTabProps) {
   const [subTab, setSubTab] = useState<RentalSubTab>('active');
-  const rentals = subTab === 'active' ? activeRentals : expiringRentals;
+  const rentals = subTab === 'expiring' ? expiringRentals : activeRentals;
 
   return (
     <div className="space-y-4">
@@ -375,9 +376,20 @@ function RentalsTab({ activeRentals, expiringRentals, onReturn, onViewHistory }:
         >
           만료 임박 ({expiringRentals.length})
         </button>
+        <button
+          onClick={() => setSubTab('phones')}
+          className={cn(
+            'flex-1 rounded-lg py-2 text-sm font-medium transition-colors',
+            subTab === 'phones' ? 'bg-navy-700 text-white shadow' : 'text-white/50 hover:text-white/80'
+          )}
+        >
+          전화번호 목록
+        </button>
       </div>
       <div className="rounded-2xl border border-white/10 bg-white/5 p-5">
-        {rentals.length === 0 ? (
+        {subTab === 'phones' ? (
+          <RentalPhoneList />
+        ) : rentals.length === 0 ? (
           <p className="py-8 text-center text-sm text-white/40">
             {subTab === 'active' ? '활성 대여가 없습니다.' : '만료 임박 대여가 없습니다.'}
           </p>

@@ -65,6 +65,26 @@ export interface RentalResponse {
   returnReason?: ReturnReason;
 }
 
+export type PhoneListScope = 'ACTIVE' | 'EXPIRING';
+
+export interface RentalPhoneRecipient {
+  lockerNumber: number;
+  name: string;
+  phone: string;
+}
+
+export interface RentalInvalidPhone {
+  lockerNumber: number;
+  name: string;
+  rawPhone: string;
+}
+
+export interface RentalPhoneListResponse {
+  count: number;
+  recipients: RentalPhoneRecipient[];
+  invalid: RentalInvalidPhone[];
+}
+
 export interface SystemConfigResponse {
   id: number;
   applicationOpen: boolean;
